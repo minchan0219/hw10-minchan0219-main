@@ -78,3 +78,23 @@ let rec helper = function
           up until depth
 *)
 let ammd = function tree, depth -> helper (tree, true, depth)
+let amm = function tree -> helper (tree, true)
+
+let my_tree =
+  Node
+    ( 7,
+      Node (4, Node (6, Empty, Empty), Node (2, Empty, Empty)),
+      Node (11, Node (1, Empty, Empty), Node (9, Empty, Empty)) )
+
+let twig = Node (42, Empty, Empty)
+let single_child = Node (10, Node (20, Empty, Node (5, Empty, Empty)), Empty);;
+
+check_expect_path_and_int (ammd (my_tree, 0), ([], 7), "depth 0");;
+check_expect_path_and_int (ammd (my_tree, 1), ([ R ], 11), "depth 1");;
+check_expect_path_and_int (ammd (my_tree, 2), ([ R; L ], 1), "depth 2");;
+
+check_expect_path_and_int
+  (ammd (my_tree, 5), ([ R; L ], 1), "limit depth > actual depth");
+check_expect_path_and_int (ammd (twig, 3), ([], 42), "twig node");
+check_expect_path_and_int
+  (ammd (single_child, 1), ([ L ], 20), "single_child depth 1")

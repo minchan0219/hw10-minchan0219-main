@@ -81,3 +81,16 @@ let rec helper = function
           the largest and smallest value in each depth of the tree
 *)
 let amm = function tree -> helper (tree, true)
+
+let my_tree =
+  Node
+    ( 7,
+      Node (4, Node (6, Empty, Empty), Node (2, Empty, Empty)),
+      Node (11, Node (1, Empty, Empty), Node (9, Empty, Empty)) )
+
+let twig = Node (42, Empty, Empty)
+let single_child = Node (10, Node (20, Empty, Node (5, Empty, Empty)), Empty);;
+
+check_expect_path_and_int (amm my_tree, ([ R; L ], 1), "my_tree");;
+check_expect_path_and_int (amm twig, ([], 42), "twig");;
+check_expect_path_and_int (amm single_child, ([ L; R ], 5), "single_child")

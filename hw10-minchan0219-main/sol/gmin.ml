@@ -34,3 +34,16 @@ let rec gmin = function
               gmin (Node (number_1, left_tree_1, right_tree_1))
             in
             (L :: resulting_path, greedy_result))
+
+let my_tree =
+  Node
+    ( 7,
+      Node (4, Node (6, Empty, Empty), Node (2, Empty, Empty)),
+      Node (11, Node (1, Empty, Empty), Node (9, Empty, Empty)) )
+
+let twig = Node (42, Empty, Empty)
+let single_child = Node (10, Node (20, Empty, Node (5, Empty, Empty)), Empty);;
+
+check_expect_path_and_int (gmin my_tree, ([ L; R ], 2), "my_tree");;
+check_expect_path_and_int (gmin twig, ([], 42), "twig");;
+check_expect_path_and_int (gmin single_child, ([ L; R ], 5), "single_child")
