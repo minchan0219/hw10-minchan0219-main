@@ -39,12 +39,12 @@ let rec helper = function
       | Node (number, Empty, Empty) -> ([], number)
       | Node (_, Node (number, left_tree, right_tree), Empty) ->
           let resulting_path, greedy_result =
-            gmin (Node (number, left_tree, right_tree), not is_it_max)
+            helper (Node (number, left_tree, right_tree), not is_it_max)
           in
           (L :: resulting_path, greedy_result)
       | Node (_, Empty, Node (number, left_tree, right_tree)) ->
           let resulting_path, greedy_result =
-            gmin (Node (number, left_tree, right_tree), not is_it_max)
+            helper (Node (number, left_tree, right_tree), not is_it_max)
           in
           (R :: resulting_path, greedy_result)
       | Node
@@ -54,22 +54,24 @@ let rec helper = function
           if is_it_max then
             if number_1 < number_2 then
               let resulting_path, greedy_result =
-                gmin (Node (number_2, left_tree_2, right_tree_2), not is_it_max)
+                helper
+                  (Node (number_2, left_tree_2, right_tree_2), not is_it_max)
               in
               (R :: resulting_path, greedy_result)
             else
               let resulting_path, greedy_result =
-                gmin (Node (number_1, left_tree_1, right_tree_1), not is_it_max)
+                helper
+                  (Node (number_1, left_tree_1, right_tree_1), not is_it_max)
               in
               (L :: resulting_path, greedy_result)
           else if number_1 > number_2 then
             let resulting_path, greedy_result =
-              gmin (Node (number_2, left_tree_2, right_tree_2), not is_it_max)
+              helper (Node (number_2, left_tree_2, right_tree_2), not is_it_max)
             in
             (R :: resulting_path, greedy_result)
           else
             let resulting_path, greedy_result =
-              gmin (Node (number_1, left_tree_1, right_tree_1), not is_it_max)
+              helper (Node (number_1, left_tree_1, right_tree_1), not is_it_max)
             in
             (L :: resulting_path, greedy_result))
 
