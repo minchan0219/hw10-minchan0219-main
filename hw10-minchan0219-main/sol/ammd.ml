@@ -78,7 +78,6 @@ let rec helper = function
           up until depth
 *)
 let ammd = function tree, depth -> helper (tree, true, depth)
-let amm = function tree -> helper (tree, true)
 
 let my_tree =
   Node
